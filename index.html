@@ -14,7 +14,7 @@
       <div class="sky" aria-hidden="true">
         <div class="moon"></div>
         <div class="horizon"></div>
-        <canvas class="fireworks" id="fireworks"></canvas>
+        <div class="fireworks" id="fireworks"></div>
       </div>
 
       <header class="topbar">
@@ -59,7 +59,8 @@
 
       <footer class="footer"><span>Merayakan awal yang baru bersama</span><b>LPK SAKURA MITRA</b><span class="footer__flower" aria-hidden="true">✿</span></footer>
     </main>
-    <audio id="newyear-audio" src="assets/new-year-audio.mp3" preload="metadata" autoplay loop></audio>
-    <script src="script.js"></script>
+    <audio id="newyear-audio" src="assets/new-year-audio.mp3" preload="none" loop></audio>
+    <script defer src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
+    <script defer src="script.js"></script>
   </body>
 </html>
