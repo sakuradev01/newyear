@@ -18,9 +18,25 @@ function updateMusicControl() {
   musicLabel.textContent = playing ? 'Musik aktif' : 'Putar musik';
 }
 
+function removeMusicGestureListeners() {
+  document.removeEventListener('pointerdown', startMusicFromGesture, true);
+  document.removeEventListener('keydown', startMusicFromGesture, true);
+}
+
+function startMusicFromGesture(event) {
+  if (musicControl.contains(event.target)) return;
+  removeMusicGestureListeners();
+  if (audio.paused) audio.play().then(updateMusicControl).catch(updateMusicControl);
+}
+
 audio.volume = 0.42;
-audio.addEventListener('play', updateMusicControl);
+audio.addEventListener('play', () => {
+  removeMusicGestureListeners();
+  updateMusicControl();
+});
 audio.addEventListener('pause', updateMusicControl);
+document.addEventListener('pointerdown', startMusicFromGesture, true);
+document.addEventListener('keydown', startMusicFromGesture, true);
 musicControl.addEventListener('click', async () => {
   if (audio.paused) {
     try {
