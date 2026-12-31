@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0b16" />
+    <meta name="description" content="Hitung mundur menuju Tahun Baru 2027 bersama LPK Sakura Mitra." />
+    <title>Selamat Tahun Baru 2027 — LPK Sakura Mitra</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="celebration">
+      <div class="sky" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="horizon"></div>
+        <div class="firework firework--one"><i></i></div>
+        <div class="firework firework--two"><i></i></div>
+        <div class="firework firework--three"><i></i></div>
+        <div class="firework firework--four"><i></i></div>
+        <div class="petals" id="petals"></div>
+        <div class="bursts" id="bursts"></div>
+      </div>
+
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="LPK Sakura Mitra">
+          <span class="brand__seal" aria-hidden="true">桜</span>
+          <span class="brand__name">LPK <b>SAKURA MITRA</b></span>
+        </a>
+        <span class="topbar__edition">NEW YEAR <i>·</i> 2027</span>
+      </header>
+
+      <section class="stage" id="home" aria-labelledby="headline">
+        <div class="portrait portrait--tono">
+          <img src="assets/pak-tono.png" alt="Pak Tono" />
+          <span class="portrait__caption"><small>Salam hangat dari</small><b>Pak Tono</b></span>
+        </div>
+        <div class="portrait portrait--rio">
+          <img src="assets/pak-rio.png" alt="Pak Rio" />
+          <span class="portrait__caption"><small>Salam hangat dari</small><b>Pak Rio</b></span>
+        </div>
+
+        <div class="greeting">
+          <p class="eyebrow"><span class="eyebrow__line"></span> A NEW CHAPTER BEGINS <span class="eyebrow__line"></span></p>
+          <h1 id="headline">Selamat Tahun Baru <em>2027</em></h1>
+          <p class="greeting__copy">Semoga tahun yang baru membawa harapan, keberanian,<br class="desktop-only" /> dan langkah yang semakin dekat dengan impian.</p>
+
+          <div class="countdown" role="timer" aria-label="Hitung mundur menuju tahun baru">
+            <div class="time-card"><span class="time-card__value" id="days">00</span><span class="time-card__label">Hari</span></div>
+            <div class="time-card"><span class="time-card__value" id="hours">00</span><span class="time-card__label">Jam</span></div>
+            <div class="time-card"><span class="time-card__value" id="minutes">00</span><span class="time-card__label">Menit</span></div>
+            <div class="time-card"><span class="time-card__value" id="seconds">00</span><span class="time-card__label">Detik</span></div>
+          </div>
+          <p class="countdown-note" id="countdown-note">menuju 1 Januari 2027</p>
+          <p class="celebration-message" id="celebration-message" hidden>Selamat datang, 2027! <span aria-hidden="true">✦</span></p>
+        </div>
+
+        <div class="stage__footer"><span>新年おめでとうございます</span><span>Semangat baru, masa depan baru.</span></div>
+      </section>
+
+      <footer class="footer"><span>Merayakan awal yang baru bersama</span><b>LPK SAKURA MITRA</b><span class="footer__flower" aria-hidden="true">✿</span></footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
