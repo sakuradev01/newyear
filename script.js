@@ -78,15 +78,15 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 if (window.Fireworks?.default && !reduceMotion) {
   const fireworks = new window.Fireworks.default(fireworksHost, {
     autoresize: true,
-    opacity: 0.42,
-    particles: 28,
-    explosion: 4,
-    intensity: 14,
-    traceLength: 3,
-    traceSpeed: 7,
-    delay: { min: 70, max: 125 },
-    rocketsPoint: { min: 12, max: 88 },
-    brightness: { min: 45, max: 75 },
+    opacity: 0.62,
+    particles: 48,
+    explosion: 6,
+    intensity: 27,
+    traceLength: 4,
+    traceSpeed: 8,
+    delay: { min: 30, max: 60 },
+    rocketsPoint: { min: 8, max: 92 },
+    brightness: { min: 55, max: 88 },
     mouse: { click: false, move: false },
   });
   fireworks.start();
