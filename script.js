@@ -7,6 +7,33 @@ const fields = {
 };
 const note = document.querySelector('#countdown-note');
 const message = document.querySelector('#celebration-message');
+const audio = document.querySelector('#newyear-audio');
+const musicControl = document.querySelector('#music-control');
+const musicLabel = document.querySelector('#music-label');
+
+function updateMusicControl() {
+  const playing = !audio.paused;
+  musicControl.setAttribute('aria-pressed', String(playing));
+  musicControl.setAttribute('aria-label', playing ? 'Jeda musik' : 'Putar musik');
+  musicLabel.textContent = playing ? 'Musik aktif' : 'Putar musik';
+}
+
+audio.volume = 0.42;
+audio.addEventListener('play', updateMusicControl);
+audio.addEventListener('pause', updateMusicControl);
+musicControl.addEventListener('click', async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+    } catch {
+      updateMusicControl();
+    }
+  } else {
+    audio.pause();
+  }
+  updateMusicControl();
+});
+audio.play().then(updateMusicControl).catch(updateMusicControl);
 
 function updateCountdown() {
   const remaining = Math.max(0, target - Date.now());

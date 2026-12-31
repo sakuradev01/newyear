@@ -28,6 +28,10 @@
           <span class="brand__name">LPK <b>SAKURA MITRA</b><small class="brand__greeting">新年おめでとうございます</small></span>
         </a>
         <span class="topbar__edition">NEW YEAR <i>·</i> 2027</span>
+        <button class="music-control" id="music-control" type="button" aria-label="Putar musik" aria-pressed="false">
+          <span class="music-control__icon" aria-hidden="true">♪</span>
+          <span class="music-control__label" id="music-label">Putar musik</span>
+        </button>
       </header>
 
       <section class="stage" id="home" aria-labelledby="headline">
@@ -59,6 +63,7 @@
 
       <footer class="footer"><span>Merayakan awal yang baru bersama</span><b>LPK SAKURA MITRA</b><span class="footer__flower" aria-hidden="true">✿</span></footer>
     </main>
+    <audio id="newyear-audio" src="assets/new-year-audio.m4a" preload="metadata" autoplay loop></audio>
     <script src="script.js"></script>
   </body>
 </html>
