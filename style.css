@@ -31,7 +31,6 @@ body::before { position: fixed; inset: 0; z-index: 0; pointer-events: none; cont
 .brand__logo { display: block; width: 42px; height: 42px; padding: 3px; border: 1px solid #f1dce6; border-radius: 50%; background: #f1e9ed; object-fit: contain; box-shadow: 0 0 22px #edc6d82b; }
 .brand__name { font-size: 10px; letter-spacing: .17em; color: #c4bcca; }
 .brand__name b { display: block; margin-top: 3px; color: #fff4ed; font-size: 11px; font-weight: 600; letter-spacing: .18em; }
-.brand__greeting { display: block; margin-top: 5px; color: #d9aebc; font-family: Georgia, serif; font-size: 10px; letter-spacing: .08em; }
 .topbar__edition { color: #a59dab; font-size: 9px; letter-spacing: .24em; }
 .topbar__edition i { padding: 0 8px; color: var(--petal); font-style: normal; }
 .music-control { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid #f0d4df55; border-radius: 999px; color: #f8edf0; background: #fff1f20d; font: inherit; font-size: 10px; letter-spacing: .04em; cursor: pointer; backdrop-filter: blur(12px); transition: background .2s, border-color .2s; }
@@ -44,6 +43,7 @@ body::before { position: fixed; inset: 0; z-index: 0; pointer-events: none; cont
 .eyebrow { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 0 0 21px; color: #e3c7ce; font-size: 9px; letter-spacing: .31em; }
 .eyebrow__line { width: 32px; height: 1px; background: linear-gradient(90deg, transparent, #e3b4bf); }
 .eyebrow__line:last-child { transform: rotate(180deg); }
+.japanese-greeting { margin: 0 0 11px; color: #f0b9c8; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(16px, 1.8vw, 22px); letter-spacing: .08em; text-shadow: 0 0 26px #f0a8c33b; }
 h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(36px, 5.1vw, 70px); font-weight: 500; letter-spacing: -.045em; line-height: 1.13; text-shadow: 0 3px 30px #05040c88; }
 h1 em { display: block; margin-top: -1px; color: var(--gold); font-size: 1.22em; font-style: normal; font-weight: 600; letter-spacing: .035em; text-shadow: 0 0 35px #f0caab45; }
 .greeting__copy { margin: 16px 0 28px; color: #d0c9d3; font-size: 13px; line-height: 1.8; }
@@ -68,22 +68,7 @@ h1 em { display: block; margin-top: -1px; color: var(--gold); font-size: 1.22em;
 .footer { position: absolute; z-index: 4; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: center; gap: 8px; padding: 19px; color: #c5bdc8; font-size: 9px; letter-spacing: .08em; }
 .footer b { color: #f3e7e8; font-size: 9px; letter-spacing: .15em; }
 .footer__flower { margin-left: 2px; color: var(--petal); font-size: 14px; }
-
-.firework { position: absolute; width: 3px; height: 3px; border-radius: 50%; opacity: .8; background: #ffe5c2; box-shadow: 0 0 0 0 #ffe5c2, 0 0 18px 5px #f2bd98; animation: firework 4.8s ease-out infinite; }
-.firework::before, .firework::after, .firework i { position: absolute; inset: 0; border-radius: 50%; background: #ffd7a2; box-shadow: 0 0 12px 2px #f6bdab; content: ''; }
-.firework::before { transform: rotate(45deg) translateY(-34px); }
-.firework::after { transform: rotate(90deg) translateY(-52px); }
-.firework i { transform: rotate(135deg) translateY(-42px); }
-.firework--one { top: 22%; left: 22%; animation-delay: -1.2s; }
-.firework--two { top: 31%; right: 20%; transform: scale(.74); animation-delay: -3.2s; }
-.firework--three { top: 53%; left: 12%; transform: scale(.48); animation-delay: -2s; }
-.firework--four { top: 18%; right: 35%; transform: scale(.4); animation-delay: -4.1s; }
-@keyframes firework { 0%, 55%, 100% { opacity: 0; } 61%, 71% { opacity: .85; } 82% { opacity: 0; } }
-.petals { position: absolute; inset: 0; overflow: hidden; }
-.petal { position: absolute; top: -24px; left: var(--x); width: 10px; height: 14px; border-radius: 80% 5% 80% 5%; background: linear-gradient(135deg, #ffe0df, #df7799 76%); opacity: var(--opacity); filter: drop-shadow(0 0 4px #ef9cb530); animation: fall var(--duration) linear var(--delay) infinite; }
-@keyframes fall { 0% { transform: translate3d(0, -5vh, 0) rotate(0deg); } 50% { transform: translate3d(var(--drift), 50vh, 0) rotate(220deg); } 100% { transform: translate3d(calc(var(--drift) * -1), 110vh, 0) rotate(480deg); } }
-.burst { position: absolute; top: var(--y); left: var(--x); width: 2px; height: 2px; border-radius: 50%; background: var(--burst); box-shadow: 0 0 9px 2px var(--burst); animation: burst var(--duration) ease-out var(--delay) infinite; }
-@keyframes burst { 0%, 100% { opacity: 0; transform: scale(.2); } 18% { opacity: .9; transform: scale(1); } 48% { opacity: .2; transform: scale(1.9); } }
+.fireworks { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .82; pointer-events: none; mix-blend-mode: screen; }
 
 @media (min-width: 1500px) { .greeting { transform: translateY(-5px); } .portrait--rio { left: 7vw; } .portrait--tono { right: 7vw; } }
 @media (max-width: 850px) {
@@ -102,7 +87,6 @@ h1 em { display: block; margin-top: -1px; color: var(--gold); font-size: 1.22em;
   .brand__logo { width: 38px; height: 38px; }
   .brand__name { font-size: 8px; }
   .brand__name b { font-size: 9px; }
-  .brand__greeting { margin-top: 4px; font-size: 9px; }
   .topbar__edition { display: none; }
   .music-control { width: 36px; height: 36px; flex: 0 0 36px; padding: 0; }
   .music-control__label { display: none; }
@@ -110,6 +94,7 @@ h1 em { display: block; margin-top: -1px; color: var(--gold); font-size: 1.22em;
   .greeting { width: 100%; transform: none; }
   .eyebrow { margin-bottom: 15px; font-size: 7px; letter-spacing: .22em; }
   .eyebrow__line { width: 19px; }
+  .japanese-greeting { margin-bottom: 9px; font-size: clamp(13px, 3.8vw, 17px); letter-spacing: .04em; }
   h1 { font-size: clamp(35px, 10vw, 47px); }
   h1 em { font-size: 1.17em; }
   .greeting__copy { max-width: 340px; margin: 13px auto 20px; font-size: 11px; line-height: 1.65; }
@@ -126,10 +111,6 @@ h1 em { display: block; margin-top: -1px; color: var(--gold); font-size: 1.22em;
   .portrait__caption small { font-size: 7px; }
   .portrait__caption b { font-size: 12px; }
   .moon { top: 24%; width: 68vw; opacity: .48; }
-  .firework--one { top: 20%; left: 12%; }
-  .firework--two { top: 34%; right: 11%; }
-  .firework--three { top: 48%; left: 7%; }
-  .firework--four { top: 17%; right: 14%; }
   .stage__footer { bottom: 60px; left: 0; justify-content: center; font-size: 8px; }
   .footer { display: flex; }
 }
